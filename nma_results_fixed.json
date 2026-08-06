@@ -1,0 +1,109 @@
+{
+  "wt_flex": 2.722896110098967,
+  "wt_lambda7": 0.09910759557091026,
+  "wt_n_pocket_residues": 29,
+  "pocket_radius_A": 12.0,
+  "bs_center": [
+    0.383,
+    81.705,
+    109.195
+  ],
+  "mutations": [
+    {
+      "mutation": "N294S",
+      "position": 294,
+      "fold_r": 30,
+      "subtype": "H5N1",
+      "mechanism": "pocket-blocking",
+      "wt_flex": 2.722896110098967,
+      "mut_flex": 2.722896110098967,
+      "delta_flex": 0.0,
+      "lambda7": 0.09910759557091026,
+      "n_pocket_residues": 29
+    },
+    {
+      "mutation": "E119A",
+      "position": 119,
+      "fold_r": 35,
+      "subtype": "H5N1",
+      "mechanism": "pocket-blocking",
+      "wt_flex": 2.722896110098967,
+      "mut_flex": 2.722896110098967,
+      "delta_flex": 0.0,
+      "lambda7": 0.09910759557091026,
+      "n_pocket_residues": 29
+    },
+    {
+      "mutation": "K150N",
+      "position": 150,
+      "fold_r": 1,
+      "subtype": "H5N1",
+      "mechanism": "sensitive control",
+      "wt_flex": 2.722896110098967,
+      "mut_flex": 2.722896110098967,
+      "delta_flex": 0.0,
+      "lambda7": 0.09910759557091026,
+      "n_pocket_residues": 29
+    },
+    {
+      "mutation": "I222M",
+      "position": 222,
+      "fold_r": 8,
+      "subtype": "H5N1",
+      "mechanism": "kinetic resister",
+      "wt_flex": 2.722896110098967,
+      "mut_flex": 2.722896110098967,
+      "delta_flex": 0.0,
+      "lambda7": 0.09910759557091026,
+      "n_pocket_residues": 29
+    },
+    {
+      "mutation": "I222V",
+      "position": 222,
+      "fold_r": 7,
+      "subtype": "H5N1",
+      "mechanism": "kinetic resister",
+      "wt_flex": 2.722896110098967,
+      "mut_flex": 2.722896110098967,
+      "delta_flex": 0.0,
+      "lambda7": 0.09910759557091026,
+      "n_pocket_residues": 29
+    },
+    {
+      "mutation": "R292K",
+      "position": 292,
+      "fold_r": 100000,
+      "subtype": "H1N1",
+      "mechanism": "pocket-blocking",
+      "wt_flex": 2.722896110098967,
+      "mut_flex": 2.722896110098967,
+      "delta_flex": 0.0,
+      "lambda7": 0.09910759557091026,
+      "n_pocket_residues": 29
+    },
+    {
+      "mutation": "E119V",
+      "position": 119,
+      "fold_r": 500,
+      "subtype": "H1N1",
+      "mechanism": "pocket-blocking",
+      "wt_flex": 2.722896110098967,
+      "mut_flex": 2.722896110098967,
+      "delta_flex": 0.0,
+      "lambda7": 0.09910759557091026,
+      "n_pocket_residues": 29
+    },
+    {
+      "mutation": "I223R",
+      "position": 222,
+      "fold_r": 8.9,
+      "subtype": "H1N1",
+      "mechanism": "kinetic/mixed",
+      "wt_flex": 2.722896110098967,
+      "mut_flex": 2.722896110098967,
+      "delta_flex": 0.0,
+      "lambda7": 0.09910759557091026,
+      "n_pocket_residues": 29
+    }
+  ]
+}

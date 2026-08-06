@@ -1,0 +1,83 @@
+{
+  "wt_pocket_volume": 1403.875,
+  "prs_scores": {
+    "D151": 0.989843104409493,
+    "E119": 0.30387831459899706,
+    "E276": 0.3887383388792562,
+    "E277": 0.30461984725244357,
+    "I222": 0.5039123468748525,
+    "K150": 1.4545319138368968,
+    "N294": 0.5009138809422048,
+    "R224": 0.4767844483565255,
+    "R292": 0.34668757629873315,
+    "S179": 0.37363583763765584,
+    "W178": 0.39095830524611996,
+    "Y347": 0.6138397006624251
+  },
+  "volume_results": [
+    {
+      "mutation": "N294S",
+      "fold_r": 30,
+      "mechanism": "pocket-blocking",
+      "wt_vol": 1403.875,
+      "mut_vol": 1420.25,
+      "delta_vol": 16.375
+    },
+    {
+      "mutation": "E119A",
+      "fold_r": 35,
+      "mechanism": "pocket-blocking",
+      "wt_vol": 1403.875,
+      "mut_vol": 1438.875,
+      "delta_vol": 35.0
+    },
+    {
+      "mutation": "K150N",
+      "fold_r": 1,
+      "mechanism": "sensitive control",
+      "wt_vol": 1403.875,
+      "mut_vol": 1403.875,
+      "delta_vol": 0.0
+    },
+    {
+      "mutation": "I222M",
+      "fold_r": 8,
+      "mechanism": "kinetic resister",
+      "wt_vol": 1403.875,
+      "mut_vol": 1409.0,
+      "delta_vol": 5.125
+    },
+    {
+      "mutation": "I222V",
+      "fold_r": 7,
+      "mechanism": "kinetic resister",
+      "wt_vol": 1403.875,
+      "mut_vol": 1410.125,
+      "delta_vol": 6.25
+    },
+    {
+      "mutation": "R292K",
+      "fold_r": 100000,
+      "mechanism": "pocket-blocking",
+      "wt_vol": 1403.875,
+      "mut_vol": 1426.375,
+      "delta_vol": 22.5
+    },
+    {
+      "mutation": "E119V",
+      "fold_r": 500,
+      "mechanism": "pocket-blocking",
+      "wt_vol": 1403.875,
+      "mut_vol": 1423.625,
+      "delta_vol": 19.75
+    },
+    {
+      "mutation": "I223R",
+      "fold_r": 8.9,
+      "mechanism": "kinetic/mixed",
+      "wt_vol": 1403.875,
+      "mut_vol": 1358.625,
+      "delta_vol": -45.25
+    }
+  ]
+}
