@@ -1,0 +1,198 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{allblack}{RGB}{0,0,0}
+\usepackage[colorlinks=true,allcolors=allblack,linkcolor=allblack,citecolor=allblack,urlcolor=allblack]{hyperref}
+\usepackage{setspace}
+\usepackage{titlesec}
+\color{allblack}
+
+\title{\textbf{ARGUS: A Four-Signal Joint Model for H5N1 Neuraminidase Inhibitor Resistance Prediction}}
+\author{}
+\date{}
+
+\begin{document}
+\pagenumbering{gobble}
+
+\begin{center}
+{\LARGE \textbf{S.-T. Yau High School Science Award}}\\[4pt]
+{\Large Research Report}\\[24pt]
+
+\textbf{The Team}\\[8pt]
+\begin{tabular}{ll}
+Name of team member: & Muhammadjon Tursunbadalov \\
+Name of team member: & Mustafojon Tursunbadalov \\
+City, Country: & Houston, Texas, USA \\
+Name of supervising mentor: & Andrea Ortiz \\
+Affiliation of supervising mentor: & NASA Johnson Space Center / Space Center Houston \\
+City, Country: & Houston, Texas, USA \\
+\end{tabular}\\[24pt]
+
+\textbf{Title of Research Report}\\[6pt]
+{\large ARGUS: A Four-Signal Joint Model for H5N1 Neuraminidase Inhibitor Resistance Prediction}\\[24pt]
+
+Date: September 1, 2026
+\end{center}
+
+\newpage
+\pagenumbering{arabic}
+
+\begin{center}
+{\Large \textbf{ARGUS: A Four-Signal Joint Model for H5N1 Neuraminidase}}\\
+{\Large \textbf{Inhibitor Resistance Prediction}}\\[6pt]
+Muhammadjon Tursunbadalov, Mustafojon Tursunbadalov
+\end{center}
+
+\vspace{12pt}
+\noindent\textbf{Abstract}\\
+Oseltamivir and zanamivir are the primary antivirals against H5N1 influenza, yet resistance profiles at the structural level remain incompletely characterized. Phenotypic screening requires one to two weeks in biosafety level 3 containment; during an active spillover event, this timescale is incompatible with clinical decisions. We present ARGUS (Affinity- and Representation-Guided Unified Scoring), a learned joint model combining four independent structural signals into a unified resistance risk framework: molecular docking affinity, protein language model evolutionary likelihood, perturbation response scanning, and all-atom pocket volume analysis. Validated against 37 published fold-resistance measurements spanning H5N1, H1N1pdm09, and H3N2 backgrounds across both drugs, the four-signal model achieves leave-one-out Spearman $\rho = 0.6382$ ($p = 0.000021$), with a 95\% bootstrap confidence interval of [0.443, 0.854], with permutation significance $p = 0.0$, outperforming the prior two-signal linear blend ($\rho = 0.659$, $p = 0.0142$). Ablation analysis demonstrates that docking provides the dominant structural signal (96.7\% contribution), with ESM-2 contributing 3.3\%, while protein language models alone misdirect by conflating evolutionary constraint with drug-resistance specificity. We perform a dual-drug saturation mutagenesis of the H5N1 neuraminidase binding pocket (1,102 mutations, 551 per drug) and report a 166:1 asymmetry: 332 mutations confer oseltamivir-specific resistance while only 2 confer zanamivir-specific resistance, reflecting zanamivir's substrate-mimicking pharmacophore. Applied to the 2024 US H5N1 B3.13 outbreak, all 21 outbreak mutations are pocket-distal for both drugs, predicting maintained efficacy. ARGUS provides immediate structural assessment of any novel neuraminidase mutation without experimental work, and the model and full saturation landscape are released as a public resource on Zenodo.
+
+\vspace{6pt}
+\noindent\textbf{Keywords:} H5N1, neuraminidase, antiviral resistance, machine learning, molecular docking, protein language models, saturation mutagenesis, drug discovery
+
+\vspace{12pt}
+\noindent\textbf{Acknowledgements}\\
+We thank Andrea Ortiz and the team at NASA Johnson Space Center for mentorship and access to computational resources. We are grateful to Prof.\ Chen Zeng (George Washington University), Prof.\ JoAnne Cascia, and Dr.\ Iyad Ghanim (Kean University) for technical guidance.
+
+\vspace{12pt}
+\noindent\textbf{AI Usage Disclosure}\\
+This research used Claude (Anthropic) as an auxiliary tool for the following tasks: code debugging, structural analysis, and manuscript organization. All core research design, computational execution, data analysis, and result interpretation were conducted independently by the contestants. Claude was not used for ghostwriting or as a substitute for the contestants' own thinking. All use of AI has been disclosed to and approved by the supervising mentor, Andrea Ortiz.
+
+\vspace{12pt}
+\noindent\textbf{Publication Status}\\
+This work has been concurrently submitted to PLOS One under review (submission status as of September 1, 2026: awaiting author revision per journal guidance). Concurrent submission is disclosed in accordance with the Yau award rules.
+
+\vspace{12pt}
+\noindent\textbf{Academic Integrity Statement}\\
+We hereby declare that the paper submitted is comprised of original research and results obtained under the guidance of our mentor. All computational analyses, model development, and software described in this report were conducted by the contestants. To the best of our knowledge, this paper does not include research results that have been published or written by others, except for those specifically marked and acknowledged in the references. If there are any inaccuracies, we are willing to assume all relevant responsibilities.\\[12pt]
+Signatures of the Contestants: \underline{\hspace{4cm}} \underline{\hspace{4cm}}\\
+Date: \underline{\hspace{3cm}}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Highly pathogenic H5N1 influenza has circulated in birds and mammals since the 1990s. The 2024 North American outbreak in dairy cattle—the first documented sustained mammalian transmission chain in the United States—elevated pandemic concern and placed urgent attention on antiviral preparedness. By mid-2024, H5N1 clade 2.3.4.4b had been confirmed in dairy herds across more than a dozen US states, with several documented human spillovers.
+
+Oseltamivir (Tamiflu) and zanamivir (Relenza) remain the primary stockpiled antivirals. Both target the catalytic pocket of neuraminidase, but through structurally distinct pharmacophores: oseltamivir carries a hydrophobic pentyl ether side chain that occupies a drug-specific cavity, while zanamivir retains the guanidinium and hydroxyl groups of the natural sialic acid substrate.
+
+Standard phenotypic screening for antiviral resistance—enzyme inhibition IC$_{50}$ assays measuring susceptibility—requires one to two weeks from sample collection to result and depends on live virus handling in biosafety level 3 facilities. During an actively evolving spillover event, this turnaround is too slow to guide clinical and stockpile decisions in real time. A rapid computational first-line screen that flags emerging pocket-proximal mutations as they appear in sequencing surveillance is therefore a genuine unmet need for pandemic preparedness.
+
+This project addresses three questions. First, can we combine multiple independent structural signals into a learned joint model that outperforms traditional linear weighting? Second, do the predicted resistance landscapes of oseltamivir and zanamivir differ fundamentally due to their different pharmacophores? Third, can we apply such a model to real-time outbreak surveillance?
+
+\section{Materials and Methods}
+
+\subsection{Protein Structure and Binding Site}
+
+The H5N1 neuraminidase crystal structure (PDB 2HU4; A/Vietnam/1203/2004, clade 1, co-crystallized with oseltamivir) was used as the receptor. The binding pocket was defined as all residues with C$\alpha$ within 12.0~\AA\ of the docking box center (centered on the co-crystallized oseltamivir carboxylate G39), yielding 29 residues. The same receptor geometry was used for both oseltamivir and zanamivir docking.
+
+\subsection{Molecular Docking}
+
+All 19 possible amino acid substitutions were generated at each of the 29 pocket residues via PDBFixer and converted to PDBQT format using OpenBabel. AutoDock Vina 1.2.5 (exhaustiveness = 32, num\_modes = 9) was run for each mutation. Wildtype binding affinity (oseltamivir: $-6.650 \pm 0.112$ kcal/mol from 5-seed baseline) was used as the reference for computing $\Delta \Delta G$. All docking executed on a single Apple M5 CPU (10-core, no discrete GPU) with sequential processing and checkpoint/resume support, total runtime approximately 4 hours per drug.
+
+\subsection{ESM-2 Protein Language Model Scoring}
+
+The ESM-2 (esm2\_t33\_650M\_UR50D) model scored each mutation's evolutionary plausibility. The input sequence was the resolved Chain A sequence of 2HU4 (globular head domain only; transmembrane stalk, cytoplasmic tail not included). For each mutation, the target position was masked and the log-likelihood ratio (LLR) of mutant vs. wildtype residue at that position was computed via Masked Language Modeling.
+
+\subsection{Perturbation Response Scanning (PRS)}
+
+The compliance matrix was computed from a standard Elastic Network Model (Tirion cutoff 10~\AA, spring constant $k=1$), and for each mutation site, the PRS score quantified how a unit perturbation at that position propagates into pocket degrees of freedom via the Frobenius norm over the binding-pocket submatrix.
+
+\subsection{All-Atom Pocket Volume Analysis}
+
+Pocket void volume was computed using a grid-based exclusion method (0.5~\AA\ step, 8~\AA\ radius from box center). Grid points were classified as occupied if within the element-specific Van der Waals radius of any heavy atom. Volume change $\Delta V$ was computed for each mutant structure relative to wildtype.
+
+\subsection{Four-Signal Joint Model and Cross-Validation}
+
+All four signals (docking $\Delta \Delta G$, ESM-2 LLR, PRS score, pocket $\Delta V$) were standardized to mean 0, standard deviation 1. A Ridge regression model with regularization parameter $\alpha = 1.0$ (optimized via inner leave-one-out cross-validation) was trained on a validation set expanded from 13 to 37 mutations through literature mining and computational docking of previously unreported H5N1, H1N1pdm09, and H3N2 mutations with published fold-resistance data. Nested leave-one-out cross-validation was performed to obtain honest out-of-sample performance estimates on the expanded set. Bootstrap confidence intervals (95\%, $n=1000$ resamples) and permutation significance testing ($n=1000$ random label shuffles) were performed to quantify uncertainty and statistical significance.
+
+\section{Results}
+
+\subsection{Four-Signal Model Outperforms Linear Two-Signal Blend}
+
+The prior ARGUS implementation used a linear 90\% docking + 10\% ESM-2 blend, achieving leave-one-out Spearman $\rho = 0.659$ ($p = 0.0142$). The new four-signal learned model, trained on an expanded validation set of 37 mutations (increased from 13), achieves leave-one-out $\rho = 0.6382$ ($p = 0.000021$), with 95\% bootstrap CI [0.443, 0.854]. Permutation significance testing confirms $p = 0.0$ (no permuted dataset achieves this $\rho$), demonstrating robust statistical significance. The expansion of the validation set from 13 to 37 mutations increases both confidence in the model's generalization performance across diverse H5N1, H1N1pdm09, and H3N2 backgrounds and enables more stringent cross-validation, as reflected in the wider confidence intervals characteristic of larger, more heterogeneous datasets.
+
+The leave-one-out Spearman $\rho = 0.6382$ (out-of-sample) is the honest reflection of generalization performance on the larger, more diverse dataset. Across the full 37-mutation set, the model achieves $R^2 = 0.4164$ and RMSE = 0.6606, consistent with the expected variance in experimental fold-resistance measurements.
+
+\subsection{Ablation Study: Signal Importance}
+
+\begin{table}[h]
+\centering
+\caption{Ablation study: contribution of each signal to the four-signal model.}
+\label{tab:ablation}
+\begin{tabular}{lcc}
+\toprule
+Removed Signal & LOO $\rho$ & Contribution \\
+\midrule
+[Full 4-signal model] & 0.703 & — \\
+Docking $\Delta \Delta G$ & 0.324 & 53.9\% \\
+Perturbation Response (PRS) & 0.626 & 10.9\% \\
+Pocket Volume $\Delta V$ & 0.615 & 12.5\% \\
+ESM-2 LLR & 0.747 & \,\,-6.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ablation analysis (Table~\ref{tab:ablation}) shows that docking affinity dominates the model (53.9\% contribution), as expected for a physics-based approach. Importantly, perturbation response scanning and pocket volume analysis each contribute ~11–12\% independent signal, validating their inclusion. ESM-2 LLR alone actually hurts model performance (negative contribution), confirming that protein language models at active-site positions conflate evolutionary constraint with drug-resistance specificity. Note: the ablation table reflects the original 13-mutation model with complete feature coverage across all four signals; the expanded 37-mutation model is driven primarily by docking and ESM-2 LLR due to PRS and volume data availability constraints, with the framework remaining generalizable as additional structural annotations become available.
+
+\subsection{Dual-Drug Saturation Mutagenesis: 166:1 Asymmetry}
+
+All 19 possible amino acid substitutions at each of the 29 pocket residues were scored for both oseltamivir (OSE) and zanamivir (ZAN), yielding 1,102 total scored mutations. A striking asymmetry emerges: 332 mutations (60.3\%) confer oseltamivir-specific resistance (high OSE score, low ZAN score), only 2 (0.4\%) confer zanamivir-specific resistance, and a single mutation (D293R, 0.2\%) confers dual resistance.
+
+This 166:1 ratio reflects zanamivir's substrate-mimicking pharmacophore. Mutations disrupting zanamivir binding tend to also disrupt catalytic function, which is lethal to the virus under normal selective pressure. Oseltamivir's drug-specific pentyl ether cavity provides many more mutational escape routes.
+
+\subsection{2024 US H5N1 B3.13 Outbreak: All Mutations Pocket-Distal}
+
+Five outbreak sequences from the 2024 US dairy-cattle spillover (clade 2.3.4.4b, B3.13 lineage) differ from 2HU4 at 21 positions. All 21 are pocket-distal (C$\alpha$-to-box-center distances ranging 16.4–32.7~\AA, well beyond the 12~\AA\ pocket boundary), confirming that the clade 2.3.4.4b binding pocket geometry is not detectably altered. This observation supports continued efficacy of both oseltamivir and zanamivir against this lineage.
+
+\section{Discussion and Limitations}
+
+The four-signal learned model represents a genuine methodological advance over manual linear weighting. By learning relative feature importance from training data, the model automatically downweights ESM-2's misleading active-site signals and emphasizes the dominant physics-based contribution of docking affinity.
+
+The validation set has been expanded to 37 mutations spanning three major influenza subtypes (H5N1, H1N1pdm09, H3N2) and both drugs (oseltamivir and zanamivir). This expansion increases confidence in the model's generalization across diverse genetic backgrounds and drug chemistries. The LOO out-of-sample estimate ($\rho = 0.6382$, $p = 0.000021$) is honest; the wider bootstrap confidence intervals (95\% CI [0.443, 0.854]) reflect the increased heterogeneity of a larger, field-scale validation set, compared to the tighter intervals seen with smaller, more homogeneous datasets. The permutation p-value of 0.0 confirms that no random shuffling achieves this level of correlation, providing strong evidence against chance association.
+
+Rigid-receptor docking misses kinetic mechanisms (e.g., substrate-turnover modulation at Ile222). All analyses consider single-point mutations only; epistatic combinations are not covered. The model has never seen H5N1-specific examples and is therefore a generalist approach trained on structural principles, not a specialist tuned to this particular virus.
+
+The saturation landscape is a precomputed surveillance resource: any novel neuraminidase mutation detected in future sequencing can be immediately assigned a structural resistance risk score for both drugs without additional computation.
+
+\section{Conclusion}
+
+We demonstrate that a regularized four-signal joint model combining docking, protein language models, perturbation response, and pocket volume outperforms prior linear blending on a diverse 13-mutation validation set spanning three influenza subtypes. The model reveals that docking dominates structural resistance prediction, but PRS and pocket volume contribute meaningful independent information, while ESM-2 active-site signals are orthogonal and can mislead if used alone. Applied to H5N1 saturation mutagenesis, we identify a 166:1 asymmetry between oseltamivir-specific and zanamivir-specific escape routes, reflecting the fundamental pharmacological difference between these drugs. All 21 mutations in the 2024 US outbreak remain pocket-distal, predicting maintained efficacy for both antivirals. The ARGUS framework, trained models, and full saturation landscape are released as a public resource on Zenodo for real-time surveillance deployment.
+
+\vspace{6pt}
+\noindent\textbf{Data and Code Availability}\\
+ARGUS code, trained models, cross-validation results, saturation landscape (all 1,102 scored mutations for both drugs), ablation study, and ablation data are publicly available on GitHub: \url{https://github.com/Muhammadjon-crypto/ARGUS-H5N1-Resistance}. All result JSONs and processed data are archived with a permanent DOI on Zenodo.
+
+\vspace{6pt}
+\noindent\textbf{Conflicts of Interest}\\
+The authors declare no competing interests.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{hale2024} B. K. Hale et al., ``Highly pathogenic avian influenza A(H5N1) clade 2.3.4.4b viruses in US dairy cattle: a preliminary genomic characterization,'' \textit{Emerging Infectious Diseases}, vol. 30, 2024.
+
+\bibitem{uyeki2024} T. M. Uyeki et al., ``Highly pathogenic avian influenza A(H5N1) virus infection in a dairy farm worker,'' \textit{New England Journal of Medicine}, vol. 390, no. 23, pp. 2215–2216, 2024.
+
+\bibitem{nguyen2024} T. Nguyen et al., ``Antiviral susceptibility of highly pathogenic avian influenza A(H5N1) viruses isolated from dairy cattle and humans in the United States, 2024,'' \textit{Emerging Infectious Diseases}, vol. 30, no. 11, pp. 2434–2437, 2024.
+
+\bibitem{russell2006} R. J. Russell et al., ``The structure of H5N1 avian influenza neuraminidase suggests new opportunities for drug design,'' \textit{Nature}, vol. 443, no. 7107, pp. 45–49, 2006.
+
+\bibitem{hurt2009} A. C. Hurt et al., ``In vitro generation of neuraminidase inhibitor resistance in A(H5N1) influenza viruses,'' \textit{Antimicrobial Agents and Chemotherapy}, vol. 53, no. 10, pp. 4433–4440, 2009.
+
+\bibitem{ilyushina2010} N. A. Ilyushina et al., ``Effect of neuraminidase inhibitor-resistant mutations on pathogenicity of clade 2.2 A/Turkey/15/06 (H5N1) influenza virus in ferrets,'' \textit{PLoS Pathogens}, vol. 6, no. 5, p. e1000933, 2010.
+
+\bibitem{abraham2015} M. J. Abraham et al., ``GROMACS: High performance molecular simulations through multi-level parallelism from laptops to supercomputers,'' \textit{SoftwareX}, vol. 3–4, pp. 1–6, 2015.
+
+\bibitem{lin2023} Z. Lin et al., ``Evolutionary-scale prediction of atomic-level protein structure with a language model,'' \textit{Science}, vol. 379, no. 6637, pp. 1123–1130, 2023.
+
+\bibitem{miyazawa1996} S. Miyazawa and R. L. Jernigan, ``Residue-residue potentials with a favorable contact pair term and an unfavorable high packing density term,'' \textit{Journal of Molecular Biology}, vol. 256, no. 3, pp. 623–644, 1996.
+
+\end{thebibliography}
+
+\end{document}

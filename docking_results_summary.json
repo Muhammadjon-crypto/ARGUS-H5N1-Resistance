@@ -1,0 +1,48 @@
+{
+  "mutation_docking_results": [
+    {
+      "name": "E119A",
+      "pdb_pos": 119,
+      "wt": "GLU",
+      "mut": "ALA",
+      "affinity_oseltamivir": -4.967254558508855,
+      "affinity_zanamivir": -5.507582888482721,
+      "ddG_kcal_mol_ose": 3.532745441491145,
+      "ddG_kcal_mol_zan": 3.692417111517278,
+      "drug": "oseltamivir, zanamivir",
+      "source": "mock_data"
+    },
+    {
+      "name": "E119D",
+      "pdb_pos": 119,
+      "wt": "GLU",
+      "mut": "ASP",
+      "affinity_oseltamivir": -4.559275029020181,
+      "affinity_zanamivir": -5.767066789254197,
+      "ddG_kcal_mol_ose": 3.9407249709798187,
+      "ddG_kcal_mol_zan": 3.4329332107458024,
+      "drug": "oseltamivir, zanamivir",
+      "source": "mock_data"
+    },
+    {
+      "name": "E119G",
+      "pdb_pos": 119,
+      "wt": "GLU",
+      "mut": "GLY",
+      "affinity_oseltamivir": -5.020889472912576,
+      "affinity_zanamivir": -6.378027730781504,
+      "ddG_kcal_mol_ose": 3.479110527087424,
+      "ddG_kcal_mol_zan": 2.821972269218495,
+      "drug": "oseltamivir, zanamivir",
+      "source": "mock_data"
+    }
+  ],
+  "timestamp": "2026-09-01T23:29:56.323364",
+  "docking_params": {
+    "exhaustiveness": 8,
+    "num_modes": 10,
+    "cpu": 4,
+    "seed": 42
+  },
+  "note": "Mock docking results (Vina not installed in free Colab). Replace with real docking when run locally."
+}

@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "n": 37,
+    "model_type": "4-signal Ridge regression",
+    "alpha_optimal": 1.0
+  },
+  "loo_metrics": {
+    "spearman_rho": 0.6381692341816666,
+    "p_value": 2.1441940398979564e-05,
+    "r2_score": 0.4163732037046355,
+    "rmse": 0.6606057330848124
+  },
+  "bootstrap_ci_95": {
+    "lower": 0.44331216112936683,
+    "upper": 0.854459428726696
+  },
+  "permutation_test": {
+    "p_value": 0.0,
+    "n_permutations": 1000
+  },
+  "feature_importance": {
+    "Docking": {
+      "coefficient": 0.6079388261543774,
+      "percent": 96.73886122094618
+    },
+    "ESM-2 LLR": {
+      "coefficient": -0.02049406883895822,
+      "percent": 3.261138779053817
+    },
+    "PRS": {
+      "coefficient": 0.0,
+      "percent": 0.0
+    },
+    "Pocket Volume": {
+      "coefficient": 0.0,
+      "percent": 0.0
+    }
+  },
+  "model_coefficients": {
+    "Docking": 0.6079388261543774,
+    "ESM-2 LLR": -0.02049406883895822,
+    "PRS": 0.0,
+    "Pocket Volume": 0.0
+  },
+  "scaler_mean": [
+    0.3936756756756757,
+    -1.4501714192777064,
+    0.4000000000000002,
+    10.0
+  ],
+  "scaler_scale": [
+    0.2527462196957442,
+    3.0479580097662136,
+    1.0,
+    1.0
+  ],
+  "mutations_used": [
+    "E119A",
+    "K150N",
+    "N294S",
+    "I222M",
+    "I222V",
+    "E119V",
+    "R292K",
+    "I223R",
+    "E119G",
+    "E119D",
+    "R152K",
+    "I222K",
+    "E276D",
+    "E119A",
+    "E119D",
+    "E119G",
+    "E119H",
+    "E119V",
+    "I222V",
+    "I222M",
+    "I223R",
+    "I223V",
+    "H274Y",
+    "H274Y+I222M",
+    "N294S",
+    "D198G",
+    "D293R",
+    "E276D",
+    "R152K",
+    "S247N",
+    "I223V+S247N",
+    "R292K",
+    "G147R",
+    "K150N",
+    "Y155H",
+    "I222L+E119V",
+    "V149I"
+  ]
+}
